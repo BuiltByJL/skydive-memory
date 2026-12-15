@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skydive Memory"
+  short_description: "Resume file workflows and prepare Skydive handoffs"
+  default_prompt: "Use $skydive-memory to resume this project and open its updated handoff in TextEdit."
