@@ -1,0 +1,16 @@
+name: Report a bug
+description: Show what happened using a small fictional example.
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: macOS version and Brain version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected behavior and actual result
+      description: Use fictional data. Remove usernames, file paths, private documents and credentials.
+    validations:
+      required: true

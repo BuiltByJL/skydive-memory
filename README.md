@@ -1,59 +1,94 @@
-# Skydive Memory
+# Skydive Brain
 
-**12 decks. 12 PDFs. Which three need attention?**
+**Find the project rule you already wrote.** A Mac menu bar app for people who keep their workflows in Markdown and want to use them with Skydive.
 
-A local Mac menu bar companion for people who export files with [Skydive](https://learn.chatgpt.com/docs/features/skydive) or by hand. It learns matching source and export names in folders you choose. When a matching export disappears or falls behind its source, the **SM** menu shows a possible gap.
+[![Mac beta checks](https://github.com/BuiltByJL/skydive-memory/actions/workflows/mac.yml/badge.svg)](https://github.com/BuiltByJL/skydive-memory/actions/workflows/mac.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-086b62)](LICENSE)
+[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-24333c)](#install-from-source)
 
-Independent source beta · macOS 14+ · No API key or account required for the watcher
+[Try the example](#try-the-example) · [Install](#install-from-source) · [Connect Skydive](#connect-skydive) · [Privacy](#what-brain-can-see) · [Report a problem](https://github.com/BuiltByJL/skydive-memory/issues/new/choose)
 
-## Try it in a minute
+![The running Mac app finds a robotics log in College.md, then looks up a client export rule in Studio.md](docs/media/lookup.gif)
 
-With recent Xcode Command Line Tools installed, inspect the scripts and run
+*Two fictional projects in the real app. [Static view](docs/media/lookup.png) · [Example files](examples)*
+
+## The problem
+
+“Which file has my robotics hours?” and “Does the client get speaker notes?” are both questions I’ve already answered somewhere. The hard part is remembering where.
+
+Brain lets you connect the guides you maintain, including `CLAUDE.md`, `AGENTS.md` and plain text. Type a project name or alias and a few keywords. You get the matching lines, their source filenames and a way to reveal the original in Finder. When two projects match, Brain asks you to choose.
+
+## Install from source
+
+**0.5.0 public beta** · macOS 14 or newer · Xcode Command Line Tools · No API key for local lookup
+
+Clone the repository, review the build script, then build and open the app.
 
 ```sh
 git clone https://github.com/BuiltByJL/skydive-memory.git
 cd skydive-memory
-./test.sh
 ./build.sh
-open "build/Skydive Memory Beta.app"
+open "build/Skydive Brain.app"
 ```
 
-Click **SM → Try the 12-Deck Demo**. This in-memory simulation uses the same rule engine as the watcher. Two unrelated PDFs camouflage the missing exports. One deck has changed since its PDF was saved.
+Prefer a ZIP? [Download the source](https://github.com/BuiltByJL/skydive-memory/archive/refs/heads/main.zip), unzip it and run the last two commands in that folder. This beta builds locally. There’s no notarized download yet.
 
-| Demo finding | Evidence |
-| --- | --- |
-| Deck 4 | The deck was saved after its PDF |
-| Deck 6 | No matching PDF in Review |
-| Deck 10 | No matching PDF in Review |
+<details>
+<summary>Upgrading from Skydive Memory 0.1?</summary>
 
-Choose **Simulate Re-export** to see all three flags clear. This is a synthetic test. Real-world accuracy and any effect on Skydive performance are unmeasured.
+Quit the old watcher before starting Brain. The **Exports** tab uses the same watch list and learned export history. Keep your existing handwritten notes. The [original release](https://github.com/BuiltByJL/skydive-memory/releases/tag/v0.1.0-beta.1) and [legacy note skill](skydive-memory) remain available.
 
-## Try a real folder
+</details>
 
-1. Pick **SM → Watch Project Folder**. Choose a small project in your home folder with Drafts and Review subfolders. Wait until the menu says Watching. Existing files form the baseline.
-2. Save Drafts/April.pptx, then export Review/April.pdf within ten minutes. Repeat for May. Use distinct names and save in order. You can use DOCX and PDF too.
-3. Save Drafts/June.pptx. After a minute plus one scan, check **SM → View Export Check** for the expected PDF and the examples behind the rule.
-4. Export Review/June.pdf. The flag should clear by the next scan. Edit June again and the old PDF can trigger a new warning.
+## Try the example
 
-Select **Ignore Pattern** to suppress an unwanted rule. **Pause Learning** stops scans. Resume sets a fresh baseline. **Stop Watching and Forget** removes the watch entry, generated report, rules and suppression list for that project. It preserves project files and any manually written notes. To start at login, move the built app to Applications before opening it and choose **Launch at Login**. Disable that option before uninstalling. Quit and remove the app to uninstall.
+1. Open **Projects → Add project**, name it **College**, and use **Add guides** to choose [examples/College.md](examples/College.md). Save the project.
+2. Look up `College robotics`. You should see `robotics_log_v2.md` in a passage from College.md.
+3. Add **Studio** with [examples/Studio.md](examples/Studio.md). Look up `Studio client`. The client gets a PDF without speaker notes.
+4. Try `College Studio`. Brain should show neither project's excerpts.
 
-## How it learns
+<details>
+<summary>See the project list</summary>
 
-Two distinct matching stems establish a rule for a source folder, destination folder and pair of extensions. Repeated autosaves of one file count once. Examples must occur within a ten-minute window, in order, with one eligible source. The watcher polls every 15 seconds, waits 60 seconds before flagging a save and checks up to 100 recent source paths against learned rules. See the [extension lists and limits](Sources/main.swift).
+![Two connected projects in the native macOS app](docs/media/projects.png)
 
-A newer PDF might still be wrong. A missing PDF might be intentional. Renamed exports, different casing, package documents, simultaneous saves, preserved timestamps, sleep and batches over 30 changed files per scan can all produce misses or noise. Large trees over 20,000 entries stop the scan. Use focused subfolders. The beta excludes .key files, hidden items, symlinks and several build and sensitive paths.
+</details>
 
-## Privacy and boundaries
+## Connect Skydive
 
-- Starts with no selected folders. Reads names and modification dates from **all apps** in selected trees. It cannot distinguish a Skydive session from a manual edit. It never edits project files, uploads data, records your screen or reads project document contents.
-- Local plaintext state lives in `~/Library/Application Support/Skydive Memory/`. Paths can be sensitive. Avoid confidential folders. The watcher keeps 10 recent saves, up to 100 source paths and 100 rules with up to three examples each. It prunes observations older than 30 days during scans. Pausing or quitting stops pruning. Folder choices and ignored patterns persist until forgotten.
-- The SM report is a snapshot. Reopen for the latest state. Verify the actual files before acting. No automatic export, sending, deletion or publishing.
-- This is an independent project. It has no access to Skydive's internal memory or session feed. It does not require changes to Skydive settings. No affiliation with OpenAI.
+[Skydive](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac) can guide you through a task or work across apps on your Mac. Brain is an independent companion. Local lookup works on its own.
 
-## Optional Codex skill
+1. Add an optional short rule to a project. Leave out private details.
+2. Choose **Review setup**. Read the exact text, then select **Copy setup**.
+3. In ChatGPT, open Skydive settings and append the text to **Custom instructions**. Update that copy when you change a rule.
 
-Copy [skydive-memory](skydive-memory) into your personal Codex skills directory if you want Codex to check the local report. Avoid replacing an existing skill. In a new chat, try “Use $skydive-memory to verify the latest exports in this project.” This shares relevant file context with your Codex session. The skill also supports optional handwritten handoffs. The menu bar watcher runs on its own.
+Try asking *“For Studio, what should I send for client review? Tell me which guide says so. Don’t change or send anything.”*
 
-## Help test the beta
+The setup gives Skydive short rules and a shortcut for looking up details. You can also press **Control + Option + Command + K** yourself. Skydive may miss a lookup or a visible suggestion. Brain has no direct access to spoken prompts or Skydive’s internal memory. We haven’t established a speed improvement.
 
-[Report a missed export or false alarm](https://github.com/BuiltByJL/skydive-memory/issues/new). Include the macOS version, anonymized source and destination patterns, approximate save order, and what the menu showed. Please omit private files, paths and screenshots containing real client data.
+## What Brain can see
+
+| Feature | What it uses | What you get |
+| --- | --- | --- |
+| Projects | Selected text guides and immediate filenames in selected folders | Up to four excerpts from one project |
+| Memory | Switches between apps you select | A next-app hint or a way back after an interruption |
+| Skills · experimental | Supported menu choices in Preview, Notes and TextEdit | A draft to review and an optional reminder you approve |
+| Guard and Speed | Window information and optional Accessibility access | A TextEdit destination warning or reversible window arrangement |
+| Exports | Names and modification dates in chosen folders and subfolders | Possible missing or outdated exports |
+
+**Start with sample data.** Lookup runs locally. Anyone who can see your screen can see results, including Skydive when active. Masking is incomplete. Review anything you copy. The [user guide](docs/guide.md) covers storage, permissions, limitations and removal.
+
+<details>
+<summary>Preview skill discovery without Accessibility access</summary>
+
+Open **Skills → Try example → View drafts**. Two simulated TextEdit runs produce a draft. Review it before use. Brain never runs it automatically.
+
+![The Skills tab with a simulated draft](docs/media/skills.png)
+
+</details>
+
+## Build with us
+
+[Contribution guide](CONTRIBUTING.md) · [Testing and limits](docs/testing.md) · [Release notes](CHANGELOG.md) · [MIT license](LICENSE)
+
+The most useful feedback is a small example of a rule you repeatedly have to explain. [Share a fictional workflow](https://github.com/BuiltByJL/skydive-memory/issues/new?template=workflow.yml) without real client, school or account data.

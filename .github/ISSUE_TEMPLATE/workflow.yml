@@ -1,0 +1,10 @@
+name: Suggest a workflow
+description: Tell us what you keep explaining.
+body:
+  - type: textarea
+    id: routine
+    attributes:
+      label: Which step or rule would you like Brain to remember?
+      description: Include a fictional request, a sample guide line and the result you expected. Leave out private data.
+    validations:
+      required: true
