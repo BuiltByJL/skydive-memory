@@ -4,17 +4,17 @@ cd "$(dirname "$0")"
 mkdir -p build
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-app="$tmp/Skydive Brain.app"
+app="$tmp/Skycall.app"
 mkdir -p "$app/Contents/MacOS"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>com.builtbyjl.SkydiveBrain</string>
 <key>CFBundleExecutable</key><string>SkydiveBrain</string>
-<key>CFBundleName</key><string>Skydive Brain</string>
+<key>CFBundleName</key><string>Skycall</string>
 <key>CFBundleIconFile</key><string>Brain.icns</string>
-<key>CFBundleVersion</key><string>5</string>
-<key>CFBundleShortVersionString</key><string>0.5.0</string>
+<key>CFBundleVersion</key><string>6</string>
+<key>CFBundleShortVersionString</key><string>0.5.1</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSUIElement</key><true/>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
@@ -32,6 +32,6 @@ else
   echo 'Local ad hoc build. A Developer ID is required for notarization.'
 fi
 codesign --verify --strict "$app"
-ditto --noextattr "$app" "build/Skydive Brain.app"
-codesign --verify "build/Skydive Brain.app"
-echo "Built build/Skydive Brain.app"
+ditto --noextattr "$app" "build/Skycall.app"
+codesign --verify "build/Skycall.app"
+echo "Built build/Skycall.app"

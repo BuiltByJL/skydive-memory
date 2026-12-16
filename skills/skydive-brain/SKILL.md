@@ -1,9 +1,9 @@
 ---
 name: skydive-brain
-description: Use the live Skydive Brain cue on Mac for requests to resume a cross-app workflow, identify the usual next app or step, or explain a Skydive Brain suggestion. Use for task continuity when the user refers to their usual routine across apps.
+description: Use the live Skycall cue on Mac for requests to resume a cross-app workflow, identify the usual next app or step, or explain a Skycall suggestion. Use for task continuity when the user refers to their usual routine across apps.
 ---
 
-# Skydive Brain
+# Skycall
 
 Run `/bin/zsh -f "<skill directory>/scripts/cue.zsh"` once for an active suggestion. If none is current, use the conversation and relevant project artifacts. Avoid reading the full history for a next-step request.
 

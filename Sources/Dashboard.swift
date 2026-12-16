@@ -115,7 +115,7 @@ struct Dashboard: View {
         HStack(spacing: 9) {
           Image(systemName: "brain.head.profile").font(.system(size: 22, weight: .semibold))
             .foregroundStyle(tint)
-          Text("Skydive Brain").font(.system(size: 16, weight: .bold))
+          Text("Skycall").font(.system(size: 16, weight: .bold))
         }.padding(.bottom, 22).padding(.leading, 8)
         ForEach(Page.allCases.dropLast(), id: \.self) { nav($0) }
         Spacer()
@@ -129,7 +129,7 @@ struct Dashboard: View {
             app.terminate(nil)
           } label: {
             Image(systemName: "power")
-          }.buttonStyle(.plain).help("Quit Skydive Brain")
+          }.buttonStyle(.plain).help("Quit Skycall")
         }.padding(.horizontal, 10)
       }.padding(.horizontal, 14).padding(.top, 54).padding(.bottom, 22).frame(width: 204)
         .background(Color(nsColor: .controlBackgroundColor))
@@ -165,8 +165,8 @@ struct Dashboard: View {
           .system(size: 22, weight: .semibold))
         Text(
           canLearn
-            ? "After the same sequence happens twice, Brain can suggest which app to open next."
-            : "Select two or more apps. Brain learns their order without reading your documents."
+            ? "After the same sequence happens twice, Skycall can suggest which app to open next."
+            : "Select two or more apps. Skycall learns their order without reading your documents."
         ).font(.system(size: 14)).fixedSize(horizontal: false, vertical: true)
         HStack {
           Button(brain.paused ? "Resume memory" : canLearn ? "Manage apps" : "Choose apps") {
@@ -291,7 +291,7 @@ struct Dashboard: View {
       }
       card(
         "doc.text", "Review drafts",
-        "Review each suggestion before using it. Brain never runs a draft automatically."
+        "Review each suggestion before using it. Skycall never runs a draft automatically."
       ) { button("View drafts", true) { draftTools.reveal() } }
     case .files:
       title("Exports", "Check for missing or older exports in folders you choose.")
@@ -322,14 +322,14 @@ struct Dashboard: View {
       }
       card(
         "bubble.left", "Connect Skydive once",
-        "In ChatGPT → Skydive settings → Custom instructions, add your setup text. Brain cannot hear requests directly."
+        "In ChatGPT → Skydive settings → Custom instructions, add your setup text. Skycall cannot hear requests directly."
       ) {
         button("Review setup") { setup = true }
       }.sheet(isPresented: $setup) { SetupView(model: projects) }
       card(
         "lock", "Local controls",
         "Memory, menu discovery, Guard and export checks run independently. Stop them on their own pages or quit to stop everything."
-      ) { button("Quit Brain") { app.terminate(nil) } }
+      ) { button("Quit Skycall") { app.terminate(nil) } }
     }
   }
 }

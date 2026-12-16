@@ -50,7 +50,7 @@ final class SafetyTools: NSObject {
   }
   static func explainAccess(_ title: String, reason: String) {
     let name =
-      (Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String) ?? "Skydive Brain"
+      (Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String) ?? "Skycall"
     explain(
       title,
       reason + " Accessibility grants broad control of your Mac. To opt in, add " + name

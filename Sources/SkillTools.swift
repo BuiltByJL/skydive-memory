@@ -59,7 +59,7 @@ final class SkillTools {
     }
     prompt.messageText = "Learn menu routines for this session?"
     prompt.informativeText = """
-      Brain checks selected menu titles only in the foreground app, limited to TextEdit, Notes and Preview. It keeps only recognized English commands. It never records typing or the screen.
+      Skycall checks selected menu titles only in the foreground app, limited to TextEdit, Notes and Preview. It keeps only recognized English commands. It never records typing or the screen.
 
       Repeating 3–8 actions twice can create a local draft. Drafts may reveal work habits. Stop listening or quit to discard unsaved patterns. Saved drafts stay on this Mac.
       """

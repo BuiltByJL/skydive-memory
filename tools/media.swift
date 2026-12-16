@@ -29,7 +29,7 @@ func scene(_ id: String, _ main: String, _ sub: String, _ page: String, _ frames
   NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: frame)!
   NSColor(srgbRed: 0.91, green: 0.96, blue: 0.94, alpha: 1).setFill()
   NSRect(x: 0, y: 0, width: 1080, height: 1080).fill()
-  text("Skydive Brain", 64, 44, 30, .semibold, green)
+  text("Skycall", 64, 44, 30, .semibold, green)
   text(page, 878, 50, 23, .medium, green)
   text(main, 60, 111, 56, .bold, black)
   text(sub, 64, 199, 29, .medium, green)

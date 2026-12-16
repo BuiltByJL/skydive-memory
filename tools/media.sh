@@ -21,4 +21,4 @@ for id in college studio; do
 done
 ffmpeg -loglevel error -y -framerate 10 -i 'build/loop/%04d.png' -filter_complex '[0:v]mpdecimate=hi=1:lo=1:frac=0,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=none' -fps_mode vfr -t 13.5 -final_delay 360 -loop 0 docs/media/lookup.gif
 swift tools/media.swift
-ffmpeg -loglevel error -y -framerate 10 -i 'build/social/%04d.png' -vf 'fps=30,format=yuv420p' -c:v libx264 -crf 15 -movflags +faststart build/Skydive-Brain.mp4
+ffmpeg -loglevel error -y -framerate 10 -i 'build/social/%04d.png' -vf 'fps=30,format=yuv420p' -c:v libx264 -crf 15 -movflags +faststart build/Skycall.mp4

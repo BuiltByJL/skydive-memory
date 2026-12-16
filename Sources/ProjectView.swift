@@ -218,7 +218,7 @@ struct SourceEditor: View {
         "Rules appear in the setup text you can copy to Skydive. After edits, copy the setup again."
       ).font(.callout).foregroundStyle(.secondary)
       Text(
-        "Brain reads selected Markdown and text guides locally. For folders it lists filenames only. Excerpts may contain private details visible to anyone viewing your screen."
+        "Skycall reads selected Markdown and text guides locally. For folders it lists filenames only. Excerpts may contain private details visible to anyone viewing your screen."
       ).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
       HStack {
         Button("Add guides") { add(false) }

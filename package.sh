@@ -16,15 +16,15 @@ mkdir -p "$output"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/image"
-app="$tmp/image/Skydive Brain.app"
-dmg="$tmp/Skydive-Brain.dmg"
-ditto --noextattr --norsrc "build/Skydive Brain.app" "$app"
+app="$tmp/image/Skycall.app"
+dmg="$tmp/Skycall.dmg"
+ditto --noextattr --norsrc "build/Skycall.app" "$app"
 codesign --verify --strict "$app"
 if [[ -n "${BRAIN_SIGN_IDENTITY:-}" ]]; then
   codesign --verify --strict -R='anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.13] exists' "$app"
 fi
 ln -s /Applications "$tmp/image/Applications"
-hdiutil create -quiet -volname 'Skydive Brain' -srcfolder "$tmp/image" -format UDZO "$dmg"
+hdiutil create -quiet -volname 'Skycall' -srcfolder "$tmp/image" -format UDZO "$dmg"
 if [[ -n "${BRAIN_SIGN_IDENTITY:-}" ]]; then
   codesign --timestamp --sign "$BRAIN_SIGN_IDENTITY" "$dmg"
   codesign --verify --strict "$dmg"
@@ -38,5 +38,5 @@ else
   echo 'Local image only. Not submitted for notarization.'
 fi
 hdiutil verify "$dmg" >/dev/null
-mv -f "$dmg" "$output/Skydive-Brain.dmg"
+mv -f "$dmg" "$output/Skycall.dmg"
 echo 'PASS · verified disk image'

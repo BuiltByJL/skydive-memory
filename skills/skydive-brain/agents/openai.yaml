@@ -1,4 +1,4 @@
 interface:
-  display_name: "Skydive Brain"
+  display_name: "Skycall"
   short_description: "Check the current cross-app suggestion"
   default_prompt: "Use $skydive-brain to help me pick up my usual workflow."

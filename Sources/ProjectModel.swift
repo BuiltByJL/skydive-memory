@@ -15,7 +15,7 @@ final class ProjectModel: ObservableObject {
   private var token = UUID()
   private var expiry: DispatchWorkItem?
   var instruction: String {
-    let via = shortcut ? "press Control-Option-Command-K" : "open Skydive Brain and choose Projects"
+    let via = shortcut ? "press Control-Option-Command-K" : "open Skycall and choose Projects"
     let rules = profiles.compactMap { p in p.rule.map { ContextGuard.redact(p.name + " — " + $0) } }
     return
       (rules + [
@@ -114,7 +114,7 @@ final class ProjectModel: ObservableObject {
     guard
       alert(
         "Disconnect " + p.name + "?",
-        "This removes Brain’s references. Your original files stay in place.", "Disconnect")
+        "This removes Skycall’s references. Your original files stay in place.", "Disconnect")
     else { return }
     do {
       try store.remove(p.id)

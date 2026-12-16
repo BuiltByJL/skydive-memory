@@ -1,4 +1,4 @@
-# Skydive Brain
+# Skycall
 
 A small macOS companion for people who repeat the same steps across apps. Open the brain icon in the menu bar. Close the dashboard to keep it running, or use the power button to quit.
 
@@ -7,9 +7,9 @@ A small macOS companion for people who repeat the same steps across apps. Open t
 ## Try project lookup
 
 1. In **Projects**, click a sample to see a fictional guide. Choose **Add project** to connect your own. Pick Markdown or text guides, give the project a name and add a few distinctive aliases. Folder connections supply only immediate file names.
-2. Type a short request with one project name or alias, then choose **Look up**. Brain shows up to four ranked passages. Check the file name and original before using a fact. Mixed or unrecognized project names return no passages.
+2. Type a short request with one project name or alias, then choose **Look up**. Skycall shows up to four ranked passages. Check the file name and original before using a fact. Mixed or unrecognized project names return no passages.
 3. Add a short, non-sensitive rule for a project. Select **Review setup** and inspect the text. In [ChatGPT’s Skydive settings](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac) choose **Edit** beside **Custom instructions** and append the setup. Replace that text after changing or disconnecting a rule.
-4. Try a request that needs a detail from one guide. When available, Control–Option–Command–K opens lookup. If the shortcut conflicts, open Projects from the menu bar. Skydive can miss on-screen cues. Brain cannot hear requests or inject files into Skydive.
+4. Try a request that needs a detail from one guide. When available, Control–Option–Command–K opens lookup. If the shortcut conflicts, open Projects from the menu bar. Skydive can miss on-screen cues. Skycall cannot hear requests or inject files into Skydive.
 
 Use a simple read-only test first. Ask which document describes a routine and have Skydive identify the file without opening other records. Check the answer against the source.
 
@@ -27,7 +27,7 @@ The app masks some recognizable secrets. It can still display personal informati
 - **Speed** uses Accessibility to arrange the front Preview and TextEdit windows on the display containing most of TextEdit. Use Restore before quitting. Skip setup for a one-pass task.
 - **Exports** checks names and dates in chosen folders for missing or stale exports. Avoid selecting sensitive folders. Pausing Memory leaves other tools running.
 
-Settings and drafts live in Skydive Brain and export history in Skydive Memory under ~/Library/Application Support. The app does not send these to a server. Accessibility is a broad system permission. Only grant it if you want a feature that requires it.
+Skycall keeps settings and drafts in `~/Library/Application Support/Skydive Brain` and export history in `~/Library/Application Support/Skydive Memory` so upgrades keep your existing data. The app does not send these to a server. Accessibility is a broad system permission. Only grant it if you want a feature that requires it.
 
 ## Local beta
 

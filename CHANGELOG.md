@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.5.1 beta · Skycall
+
+The app is now called Skycall. Quit the previous version before opening `Skycall.app`. Your project settings, skill identifier and local history stay in place.
+
 ## 0.5.0 beta · Skydive Brain
 
 The menu bar app now brings project lookup, app memory, experimental menu discovery, TextEdit warnings, window arrangement and export checks together. This is a source release for macOS 14 or later.

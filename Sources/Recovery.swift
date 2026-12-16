@@ -6,8 +6,8 @@ enum BrainRecovery {
     case changed
     var errorDescription: String? {
       switch self {
-      case .unexpectedFile: return "Expected a regular memory file. Check learning.json before reopening Brain."
-      case .changed: return "Memory changed while the recovery dialog was open. Reopen Brain to load it again."
+      case .unexpectedFile: return "Expected a regular memory file. Check learning.json before reopening Skycall."
+      case .changed: return "Memory changed while the recovery dialog was open. Reopen Skycall to load it again."
       }
     }
   }

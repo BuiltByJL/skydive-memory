@@ -8,10 +8,10 @@ let app = NSApplication.shared
 app.setActivationPolicy(.accessory)
 // An accessory app has no standard Edit menu unless we supply one.
 let bar = NSMenu()
-let appEntry = bar.addItem(withTitle: "Skydive Brain", action: nil, keyEquivalent: "")
-let mainMenu = NSMenu(title: "Skydive Brain")
+let appEntry = bar.addItem(withTitle: "Skycall", action: nil, keyEquivalent: "")
+let mainMenu = NSMenu(title: "Skycall")
 mainMenu.addItem(
-  withTitle: "Quit Skydive Brain", action: #selector(NSApplication.terminate(_:)),
+  withTitle: "Quit Skycall", action: #selector(NSApplication.terminate(_:)),
   keyEquivalent: "q")
 appEntry.submenu = mainMenu
 let editEntry = bar.addItem(withTitle: "Edit", action: nil, keyEquivalent: "")
@@ -59,13 +59,13 @@ do {
       confirm: { reason, backup in
         alert(
           "Can’t read saved memory",
-          "\(reason)\n\nStart fresh? Brain will first preserve the original at \(backup.path). Cancel quits without changes.",
+          "\(reason)\n\nStart fresh? Skycall will first preserve the original at \(backup.path). Cancel quits without changes.",
           "Back Up and Reset")
       })
   else { exit(0) }
   brain = loaded
 } catch {
-  _ = alert("Could not load Skydive Brain", error.localizedDescription)
+  _ = alert("Could not load Skycall", error.localizedDescription)
   exit(1)
 }
 let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -170,7 +170,7 @@ var iconName = ""
 func setIcon(_ name: String) {
   guard iconName != name else { return }
   iconName = name
-  item.button?.image = NSImage(systemSymbolName: name, accessibilityDescription: "Skydive Brain")
+  item.button?.image = NSImage(systemSymbolName: name, accessibilityDescription: "Skycall")
 }
 let safety = SafetyTools()
 let draftTools = SkillTools(root: dir)
@@ -222,7 +222,7 @@ class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
         styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView], backing: .buffered,
         defer: false)
       w.delegate = self
-      w.title = "Skydive Brain"
+      w.title = "Skycall"
       w.titlebarAppearsTransparent = true
       w.titleVisibility = .hidden
       w.isMovableByWindowBackground = true
@@ -360,7 +360,7 @@ class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
 let ui = ViewModel()
 let controller = Controller()
 app.delegate = controller
-item.button?.toolTip = "Skydive Brain"
+item.button?.toolTip = "Skycall"
 item.button?.target = controller
 item.button?.action = #selector(Controller.click)
 store.failed = { message in
