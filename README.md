@@ -2,23 +2,25 @@
 
 <a id="skydive-brain"></a>
 
-**Project memory for Skydive.** Skycall is a Mac menu bar app that finds the rules you’ve already written in Markdown or plain text. Search by task, check the source and choose what to share with Skydive.
+**Project memory for Skydive on Mac.** Keep your instructions in the files you already use. Skycall finds the relevant lines and shows where they came from.
 
 [![Mac beta checks](https://github.com/BuiltByJL/skydive-memory/actions/workflows/mac.yml/badge.svg)](https://github.com/BuiltByJL/skydive-memory/actions/workflows/mac.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-086b62)](LICENSE)
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-24333c)](#install-from-source)
 
-[Try the example](#try-the-example) · [Install](#install-from-source) · [Connect Skydive](#connect-skydive) · [Privacy](#what-skycall-can-see) · [Report a problem](https://github.com/BuiltByJL/skydive-memory/issues/new/choose)
+[Download source ZIP](https://github.com/BuiltByJL/skydive-memory/archive/refs/heads/main.zip) · [Install](#install-from-source) · [15-second demo](https://github.com/BuiltByJL/skydive-memory/releases/download/v0.5.1-beta.1/Skycall.mp4) · [Skydive setup](#connect-skydive) · [Codex skill](#pick-up-where-you-left-off-in-codex) · [Privacy](#what-skycall-can-see)
 
-![The running Mac app finds a robotics log in College.md, then looks up a client export rule in Studio.md](docs/media/lookup.gif)
+## Same deck. Two different audiences.
 
-*Two fictional projects in the real app. [Static view](docs/media/lookup.png) · [Example files](examples)*
+The client gets a PDF without speaker notes. Your team needs the notes and the revision date. You wrote both rules down weeks ago. Which file were they in?
 
-## The problem
+Press **⌃ ⌥ ⌘ K** and type `Studio client`. Change one word to `Studio internal` and watch the result switch.
 
-“Which file has my robotics hours?” and “Does the client get speaker notes?” are both questions I’ve already answered somewhere. The hard part is remembering where.
+![Skycall finds the client PDF rule, then the internal review rule in the same Studio guide](docs/media/studio.gif)
 
-Skycall lets you connect the guides you maintain, including `CLAUDE.md`, `AGENTS.md` and plain text. Type a project name or alias and a few keywords. You get the matching lines, their source filenames and a way to reveal the original in Finder. When two projects match, Skycall asks you to choose.
+Both answers come from [three lines in Studio.md](examples/Studio.md). Connect your own `CLAUDE.md`, `AGENTS.md` or plain text guide once. Edit the original and Skycall checks for changes the next time you search.
+
+**For the next client review**, copy the rule into [Skydive’s custom instructions](#connect-skydive). Then try asking *“What should I send the Studio client?”* You choose what leaves your Mac. If the rule changes, update the copy in Skydive too.
 
 ## Install from source
 
@@ -44,10 +46,17 @@ Quit the old watcher before starting Skycall. The **Exports** tab uses the same 
 
 ## Try the example
 
-1. Open **Projects → Add project**, name it **College**, and use **Add guides** to choose [examples/College.md](examples/College.md). Save the project.
-2. Look up `College robotics`. You should see `robotics_log_v2.md` in a passage from College.md.
-3. Add **Studio** with [examples/Studio.md](examples/Studio.md). Look up `Studio client`. The client gets a PDF without speaker notes.
-4. Try `College Studio`. Skycall should show neither project's excerpts.
+1. In **Projects → Add project**, name the project **Studio**. Choose **Add guides**, select [Studio.md](examples/Studio.md) from the examples folder and save.
+2. Search for `Studio client`, then `Studio internal`. Check the two results against the guide.
+3. Add **College** with [College.md](examples/College.md). Search for `College robotics` to find the file that tracks club hours.
+4. Try `College Studio`. With two projects in the query, Skycall withholds both sets of excerpts so you can choose one.
+
+<details>
+<summary>Watch the lookup switch between College and Studio</summary>
+
+![Local lookup finds a robotics log and a client export rule](docs/media/lookup.gif)
+
+</details>
 
 <details>
 <summary>See the project list</summary>
@@ -67,6 +76,28 @@ Quit the old watcher before starting Skycall. The **Exports** tab uses the same 
 Try asking *“For Studio, what should I send for client review? Tell me which guide says so. Don’t change or send anything.”*
 
 The setup gives Skydive short rules and a shortcut for looking up details. You can also press **Control + Option + Command + K** yourself. Skydive may miss a lookup or a visible suggestion. Skycall has no direct access to spoken prompts or Skydive’s internal memory. We haven’t established a speed improvement.
+
+## Pick up where you left off in Codex
+
+You were moving between a PDF in Preview and a checklist in TextEdit when a call came in. Back at your Mac, ask Codex *“What’s my usual next step?”*
+
+With **Memory** enabled for those apps, Skycall can recognize a repeated sequence. The optional [Codex skill](skills/skydive-brain) checks for a recent suggestion. It can point you back to TextEdit, but the app sequence alone can’t identify the right checklist or authorize an edit.
+
+<details>
+<summary>Install the optional skill from this checkout</summary>
+
+After building Skycall, run these commands from the repository root. The copy stops if the destination already exists.
+
+```sh
+skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$skills_dir" &&
+  mkdir "$skills_dir/skydive-brain" &&
+  cp -R skills/skydive-brain/. "$skills_dir/skydive-brain/"
+```
+
+Restart Codex and ask `$skydive-brain What’s my usual next step?` while a suggestion is active. The skill keeps its original folder name for compatibility. It reads the current suggestion only.
+
+</details>
 
 <a id="what-brain-can-see"></a>
 
