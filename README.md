@@ -18,7 +18,7 @@ Press **⌃ ⌥ ⌘ K** and type `Studio client`. Change one word to `Studio int
 
 ![Skycall finds the client PDF rule, then the internal review rule in the same Studio guide](docs/media/studio.gif)
 
-Both answers come from [three lines in Studio.md](examples/Studio.md). Connect your own `CLAUDE.md`, `AGENTS.md` or plain text guide once. Edit the original and Skycall checks for changes the next time you search.
+Both answers come from [three lines in Studio.md](examples/Studio.md). Connect your own `CLAUDE.md`, `AGENTS.md` or plain text guide once. (Not one inside a hidden folder such as `~/.claude`: Skycall never reads those.) Edit the original and Skycall checks for changes the next time you search.
 
 **For the next client review**, copy the rule into [Skydive’s custom instructions](#connect-skydive). Then try asking *“What should I send the Studio client?”* You choose what leaves your Mac. If the rule changes, update the copy in Skydive too.
 

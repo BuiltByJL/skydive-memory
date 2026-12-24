@@ -83,10 +83,9 @@ final class ProjectModel: ObservableObject {
     let t = token
     busy = true
     DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-      guard let self else { return }
-      let answer = self.store.lookup(q)
-      DispatchQueue.main.async {
-        guard t == self.token, self.query.trimmingCharacters(in: .whitespacesAndNewlines) == q
+      guard let answer = self.map({ $0.store.lookup(q) }) else { return }
+      DispatchQueue.main.async { [weak self] in
+        guard let self, t == self.token, self.query.trimmingCharacters(in: .whitespacesAndNewlines) == q
         else { return }
         self.busy = false
         self.result = answer

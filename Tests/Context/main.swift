@@ -87,3 +87,27 @@ try router.save(
   ContextProfile(name: "College", aliases: ["admissions", "tuition"], files: [other.path]))
 checkRouting { router.match($0)?.name }
 print("PASS · 37 routing cases and 1,000 mixed queries including ambiguous inputs")
+
+// The README's "Try the example" steps, run with the guides from examples/.
+let guides = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent("examples")
+let demo = ContextStore(root: base.appendingPathComponent("readme"))
+for name in ["Studio", "College"] {
+  let copy = folder.appendingPathComponent(name + ".md")
+  try Data(contentsOf: guides.appendingPathComponent(name + ".md")).write(to: copy)
+  try demo.save(ContextProfile(name: name, files: [copy.path]))
+}
+func top(_ q: String) -> String { demo.lookup(q)?.excerpts.first?.text ?? "" }
+precondition(top("Studio client").contains("export a PDF"))
+precondition(top("Studio internal").contains("include speaker notes"))
+precondition(top("College robotics").contains("robotics_log_v2.md"))
+precondition(demo.lookup("College Studio") == nil)
+print("PASS · README example searches")
+
+// ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md are common places: the refusal must name the real reason.
+do {
+  try demo.save(ContextProfile(name: "Mine", files: ["/Users/you/.claude/CLAUDE.md"]))
+  preconditionFailure("a file in a hidden folder was accepted")
+} catch {
+  precondition(error.localizedDescription.contains("hidden folder"), error.localizedDescription)
+}
+print("PASS · a guide in a hidden folder is refused with the reason")

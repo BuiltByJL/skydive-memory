@@ -89,8 +89,12 @@ final class ContextStore {
       throw ContextError("Choose up to 8 instruction files and 4 folders per project.")
     }
     for path in p.files + p.folders {
+      guard !path.split(separator: "/").contains(where: { $0.hasPrefix(".") }) else {
+        throw ContextError(
+          "Skycall does not read hidden folders or files (names that start with a dot, such as .claude or .codex). Keep a copy of the guide in a normal folder."
+        )
+      }
       guard clean(path, 1024), path.hasPrefix("/"), !path.split(separator: "/").isEmpty,
-        !path.split(separator: "/").contains(where: { $0.hasPrefix(".") }),
         !path.hasPrefix("/Volumes/"), !path.hasPrefix("/net/")
       else { throw invalid }
     }

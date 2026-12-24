@@ -289,9 +289,9 @@ final class SafetyTools: NSObject {
     }
     let options = NSWorkspace.OpenConfiguration()
     options.activates = true
-    ws.open([file], withApplicationAt: target, configuration: options) { _, err in
-      DispatchQueue.main.async {
-        guard self.generation == g else { return }
+    ws.open([file], withApplicationAt: target, configuration: options) { [weak self] _, err in
+      DispatchQueue.main.async { [weak self] in
+        guard let self, self.generation == g else { return }
         if err != nil {
           self.model.mode = .failed
           self.render(true)
